@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabor Gourmet | Panel principal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link th:href="@{/css/dashboard.css}" rel="stylesheet">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">S+</div>
+        <div class="sidebar-title">
+            <span>Sabor Gourmet</span>
+            <span>Panel de gestión</span>
+        </div>
+    </div>
+    <div>
+        <div class="sidebar-user">
+            <div th:text="${#authentication?.name ?: 'admin'}">admin</div>
+            <div th:text="${#authentication?.authorities[0]?.authority ?: 'ADMIN'}">ADMIN</div>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a class="active" th:href="@{/}">Panel Principal</a></li>
+            <li><a th:href="@{/mesas}">Mesas</a></li>
+            <li><a th:href="@{/pedidos}">Pedidos</a></li>
+            <li><a th:href="@{/platos}">Menú</a></li>
+            <li><a th:href="@{/inventario}">Inventario</a></li>
+            <li><a th:href="@{/ventas}">Ventas</a></li>
+        </ul>
+    </div>
+    <footer class="sidebar-footer">
+        <a th:href="@{/logout}">⟵ Cerrar sesión</a>
+    </footer>
+</aside>
+
+<main class="layout">
+    <header class="page-header">
+        <h1>Bienvenido, <span th:text="${#authentication?.name ?: 'admin'}">admin</span></h1>
+        <p>Panel de control · Restaurante Sabor Gourmet</p>
+    </header>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <div class="stat-icon">S/</div>
+            <div>
+                <h2>Ventas del Día</h2>
+                <div class="stat-value">S/ 2,450.00</div>
+                <div class="stat-trend">▲ 12.5% vs ayer</div>
+            </div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-icon">⏱</div>
+            <div>
+                <h2>Pedidos Activos</h2>
+                <div class="stat-value">8</div>
+                <div class="stat-trend">3 en cocina</div>
+            </div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-icon">🍽</div>
+            <div>
+                <h2>Mesas Ocupadas</h2>
+                <div class="stat-value">12/20</div>
+                <div class="stat-trend">▲ 60% de ocupación</div>
+            </div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div>
+                <h2>Clientes Hoy</h2>
+                <div class="stat-value">47</div>
+                <div class="stat-trend">▲ +8 clientes</div>
+            </div>
+        </article>
+    </section>
+
+    <section class="content-grid">
+        <article class="card">
+            <h3>Pedidos Recientes</h3>
+            <div class="recent-list">
+                <div class="recent-item">
+                    <div class="recent-info">
+                        <span>Mesa 5 · hace 5 min</span>
+                        <span>Lomo Saltado, Chicha Morada</span>
+                    </div>
+                    <span class="status-tag status-preparacion">En preparación</span>
+                </div>
+                <div class="recent-item">
+                    <div class="recent-info">
+                        <span>Mesa 3 · hace 15 min</span>
+                        <span>Ceviche, Arroz con Mariscos</span>
+                    </div>
+                    <span class="status-tag status-servido">Servido</span>
+                </div>
+                <div class="recent-item">
+                    <div class="recent-info">
+                        <span>Mesa 7 · hace 2 min</span>
+                        <span>Anticuchos, Ají de Gallina</span>
+                    </div>
+                    <span class="status-tag status-pendiente">Pendiente</span>
+                </div>
+                <div class="recent-item">
+                    <div class="recent-info">
+                        <span>Mesa 12 · hace 8 min</span>
+                        <span>Causa Limeña, Suspiro Limeño</span>
+                    </div>
+                    <span class="status-tag status-preparacion">En preparación</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="card">
+            <h3>Alertas</h3>
+            <div class="alert-list">
+                <div class="alert-item alert-warning">
+                    <strong>Stock bajo:</strong>
+                    <span>Papas (5 kg restantes)</span>
+                </div>
+                <div class="alert-item alert-info">
+                    <strong>Mesa 15 requiere atención</strong>
+                    <span>Cliente solicitó al mozo hace 2 minutos.</span>
+                </div>
+                <div class="alert-item alert-success">
+                    <strong>Pedido #45 listo para servir</strong>
+                    <span>Cocina notificó hace 1 minuto.</span>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="card">
+        <h3>Resumen de Actividad</h3>
+        <div class="activity-summary">
+            <div class="summary-card">
+                <span>Pedidos completados</span>
+                <span>128</span>
+            </div>
+            <div class="summary-card">
+                <span>Reservas para hoy</span>
+                <span>18</span>
+            </div>
+            <div class="summary-card">
+                <span>Pedidos para delivery</span>
+                <span>24</span>
+            </div>
+            <div class="summary-card">
+                <span>Opiniones positivas</span>
+                <span>92%</span>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

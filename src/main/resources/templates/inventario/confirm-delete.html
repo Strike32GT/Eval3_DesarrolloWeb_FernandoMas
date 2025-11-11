@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabor Gourmet | Eliminar Insumo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link th:href="@{/css/dashboard.css}" rel="stylesheet">
+    <link th:href="@{/css/inventario.css}" rel="stylesheet">
+</head>
+<body>
+<main class="layout centered">
+    <section class="card confirm">
+        <h1>Confirmar eliminación</h1>
+        <p>¿Deseas eliminar el insumo <strong th:text="${insumo.nombre}">Insumo</strong>?</p>
+        <form th:action="@{'/inventario/eliminar/' + ${insumo.idInsumo}}" method="post">
+            <div class="form-actions">
+                <button type="submit" class="btn-danger">Eliminar</button>
+                <a th:href="@{/inventario}" class="btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

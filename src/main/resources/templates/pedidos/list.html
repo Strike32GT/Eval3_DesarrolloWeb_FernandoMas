@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabor Gourmet | Gestión de Pedidos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link th:href="@{/css/dashboard.css}" rel="stylesheet">
+    <link th:href="@{/css/pedidos.css}" rel="stylesheet">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">S+</div>
+        <div class="sidebar-title">
+            <span>Sabor Gourmet</span>
+            <span>Panel de gestión</span>
+        </div>
+    </div>
+    <div>
+        <div class="sidebar-user">
+            <div th:text="${#authentication?.name ?: 'admin'}">admin</div>
+            <div th:text="${#authentication?.authorities[0]?.authority ?: 'ADMIN'}">ADMIN</div>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a th:href="@{/}">Panel Principal</a></li>
+            <li><a th:href="@{/mesas}">Mesas</a></li>
+            <li><a class="active" th:href="@{/pedidos}">Pedidos</a></li>
+            <li><a th:href="@{/platos}">Menú</a></li>
+            <li><a th:href="@{/inventario}">Inventario</a></li>
+            <li><a th:href="@{/ventas}">Ventas</a></li>
+        </ul>
+    </div>
+    <footer class="sidebar-footer">
+        <a th:href="@{/logout}">⟵ Cerrar sesión</a>
+    </footer>
+</aside>
+
+<main class="layout">
+    <header class="page-header">
+        <div>
+            <h1>Gestión de Pedidos</h1>
+            <p>Control de pedidos del restaurante</p>
+        </div>
+        <a th:href="@{/pedidos/nuevo}" class="btn-primary">+ Nuevo Pedido</a>
+    </header>
+
+    <section class="status-summary">
+        <div class="status-card">
+            <div class="status-card-info">
+                <h3>Pendientes</h3>
+                <div class="status-number" th:text="${pendientesCount ?: 0}">1</div>
+            </div>
+            <div class="status-icon pending">⏰</div>
+        </div>
+        <div class="status-card">
+            <div class="status-card-info">
+                <h3>En Preparación</h3>
+                <div class="status-number" th:text="${enPreparacionCount ?: 0}">2</div>
+            </div>
+            <div class="status-icon preparing">👨‍🍳</div>
+        </div>
+        <div class="status-card">
+            <div class="status-card-info">
+                <h3>Servidos</h3>
+                <div class="status-number" th:text="${servidosCount ?: 0}">1</div>
+            </div>
+            <div class="status-icon served">✓</div>
+        </div>
+    </section>
+
+    <div class="filter-tabs">
+        <a href="#" class="filter-tab active">Todos</a>
+        <a href="#" class="filter-tab">Pendientes</a>
+        <a href="#" class="filter-tab">En Preparación</a>
+        <a href="#" class="filter-tab">Servidos</a>
+        <a href="#" class="filter-tab">Cerrados</a>
+    </div>
+
+    <section class="orders-grid" th:if="${pedidos != null and !pedidos.empty}">
+        <article class="order-card" th:each="pedido : ${pedidos}">
+            <div class="order-header">
+                <div class="order-title">
+                    <strong th:text="'Mesa ' + ${pedido.mesa?.numero ?: 'N/A'}">Mesa 2</strong>
+                    <span th:text="${pedido.cliente?.nombres + ' ' + (pedido.cliente?.apellidos ?: '')}">Juan Pérez</span>
+                </div>
+                <div>
+                    <span class="order-status" th:classappend="${pedido.estado == 'en preparación' ? 'en-preparacion' : pedido.estado}" th:text="${pedido.estado}">En Preparación</span>
+                    <div class="order-time" th:if="${pedido.fechaHora != null}" th:text="${#temporals.format(pedido.fechaHora, 'HH:mm')}">12:30</div>
+                </div>
+            </div>
+            <div class="order-items">
+                <div class="order-item">
+                    <span class="order-item-name">Detalles del pedido</span>
+                    <span class="order-item-price">Ver detalles</span>
+                </div>
+            </div>
+            <div class="order-total">
+                <strong>Total: S/ 0.00</strong>
+            </div>
+            <div class="order-actions">
+                <button class="btn-action btn-green" th:if="${pedido.estado == 'en preparación'}">Marcar Servido</button>
+                <button class="btn-action btn-blue" th:if="${pedido.estado == 'pendiente'}">Iniciar Preparación</button>
+                <button class="btn-action btn-purple" th:if="${pedido.estado == 'servido'}">Generar Factura</button>
+                <button class="btn-action btn-white">Ver Detalles</button>
+            </div>
+        </article>
+    </section>
+
+    <div th:if="${pedidos == null or pedidos.empty}" class="card">
+        <p>No hay pedidos registrados.</p>
+    </div>
+</main>
+</body>
+</html>
+

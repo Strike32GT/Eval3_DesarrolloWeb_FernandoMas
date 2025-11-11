@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabor Gourmet | Gestión de Mesas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link th:href="@{/css/dashboard.css}" rel="stylesheet">
+    <link th:href="@{/css/mesas.css}" rel="stylesheet">
+    <link th:href="@{/css/forms.css}" rel="stylesheet">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">S+</div>
+        <div class="sidebar-title">
+            <span>Sabor Gourmet</span>
+            <span>Panel de gestión</span>
+        </div>
+    </div>
+    <div>
+        <div class="sidebar-user">
+            <div th:text="${#authentication?.name ?: 'admin'}">admin</div>
+            <div th:text="${#authentication?.authorities[0]?.authority ?: 'ADMIN'}">ADMIN</div>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a th:href="@{/}">Panel Principal</a></li>
+            <li><a class="active" th:href="@{/mesas}">Mesas</a></li>
+            <li><a th:href="@{/pedidos}">Pedidos</a></li>
+            <li><a th:href="@{/platos}">Menú</a></li>
+            <li><a th:href="@{/inventario}">Inventario</a></li>
+            <li><a th:href="@{/ventas}">Ventas</a></li>
+        </ul>
+    </div>
+    <footer class="sidebar-footer">
+        <a th:href="@{/logout}">⟵ Cerrar sesión</a>
+    </footer>
+</aside>
+
+<main class="layout">
+    <header class="page-header">
+        <div>
+            <h1>Gestión de Mesas</h1>
+            <p>Control de mesas del restaurante</p>
+        </div>
+        <a th:href="@{/mesas/nuevo}" class="btn-primary">+ Nueva Mesa</a>
+    </header>
+
+    <section class="mesas-grid" th:if="${mesas != null and !mesas.empty}">
+        <article class="mesa-card" th:each="mesa : ${mesas}" th:classappend="${mesa.estado}">
+            <div class="mesa-icon">🍽</div>
+            <div class="mesa-numero" th:text="'Mesa ' + ${mesa.numero}">Mesa 1</div>
+            <div class="mesa-capacidad" th:text="'Capacidad: ' + ${mesa.capacidad} + ' personas'">Capacidad: 4 personas</div>
+            <span class="mesa-estado" th:classappend="${mesa.estado}" th:text="${mesa.estado}">Disponible</span>
+            <div class="mesa-actions">
+                <a class="btn-secondary" th:href="@{'/mesas/editar/' + ${mesa.idMesa}}">Editar</a>
+                <a class="btn-danger" th:href="@{'/mesas/eliminar/' + ${mesa.idMesa}}">Eliminar</a>
+            </div>
+        </article>
+    </section>
+
+    <div th:if="${mesas == null or mesas.empty}" class="card">
+        <p>No hay mesas registradas.</p>
+    </div>
+</main>
+</body>
+</html>
+

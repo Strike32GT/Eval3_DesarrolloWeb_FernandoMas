@@ -1,0 +1,194 @@
+:root {
+    --bg-gradient-start: #003f37;
+    --bg-gradient-end: #0d4f4d;
+    --card-bg: rgba(8, 55, 58, 0.82);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --text-primary: #f4f8f7;
+    --text-muted: rgba(244, 248, 247, 0.6);
+    --accent: #24dda3;
+    --accent-strong: #0ab1ff;
+    --input-bg: rgba(255, 255, 255, 0.05);
+    --input-border: rgba(255, 255, 255, 0.18);
+    --shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 20% 20%, rgba(52, 214, 183, 0.1), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(10, 177, 255, 0.08), transparent 50%),
+                linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text-primary);
+    padding: 24px;
+}
+
+.login-card {
+    width: min(420px, 100%);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 48px 40px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.login-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.login-logo {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #24dda3, #0ab1ff);
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 28px;
+    box-shadow: 0 12px 24px rgba(11, 177, 255, 0.3);
+}
+
+.login-header h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.login-header p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(244, 248, 247, 0.8);
+    letter-spacing: 0.02em;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: rgba(36, 221, 163, 0.8);
+    box-shadow: 0 0 0 4px rgba(36, 221, 163, 0.2);
+}
+
+.input-wrapper span {
+    font-size: 1.1rem;
+    color: rgba(244, 248, 247, 0.65);
+}
+
+input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 1rem;
+    flex: 1;
+}
+
+input::placeholder {
+    color: rgba(244, 248, 247, 0.45);
+}
+
+.login-button {
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #013c39;
+    cursor: pointer;
+    background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.login-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(11, 177, 255, 0.28);
+}
+
+.login-button:active {
+    transform: translateY(0);
+}
+
+.sample-users {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sample-users h2 {
+    margin: 0 0 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(244, 248, 247, 0.75);
+}
+
+.sample-users ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: rgba(244, 248, 247, 0.7);
+}
+
+.sample-users li::before {
+    content: "•";
+    color: var(--accent);
+    margin-right: 8px;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 36px 28px;
+        border-radius: 20px;
+    }
+
+    .login-header h1 {
+        font-size: 1.5rem;
+    }
+}
+

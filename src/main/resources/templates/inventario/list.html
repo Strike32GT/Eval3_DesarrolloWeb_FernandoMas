@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabor Gourmet | Inventario</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link th:href="@{/css/dashboard.css}" rel="stylesheet">
+    <link th:href="@{/css/inventario.css}" rel="stylesheet">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">S+</div>
+        <div class="sidebar-title">
+            <span>Sabor Gourmet</span>
+            <span>Panel de gestión</span>
+        </div>
+    </div>
+    <div>
+        <div class="sidebar-user">
+            <div th:text="${#authentication?.name ?: 'admin'}">admin</div>
+            <div th:text="${#authentication?.authorities[0]?.authority ?: 'ADMIN'}">ADMIN</div>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a th:href="@{/}">Panel Principal</a></li>
+            <li><a th:href="@{/mesas}">Mesas</a></li>
+            <li><a th:href="@{/pedidos}">Pedidos</a></li>
+            <li><a th:href="@{/platos}">Menú</a></li>
+            <li><a class="active" th:href="@{/inventario}">Inventario</a></li>
+            <li><a th:href="@{/ventas}">Ventas</a></li>
+        </ul>
+    </div>
+    <footer class="sidebar-footer">
+        <a th:href="@{/logout}">⟵ Cerrar sesión</a>
+    </footer>
+</aside>
+
+<main class="layout">
+    <header class="page-header">
+        <div>
+            <h1>Inventario</h1>
+            <p>Gestión de insumos y stock</p>
+        </div>
+        <a th:href="@{/inventario/nuevo}" class="btn-primary">+ Nuevo Insumo</a>
+    </header>
+
+    <section class="inventario-table">
+        <table th:if="${insumos != null and !insumos.empty}">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Unidad</th>
+                    <th>Stock Actual</th>
+                    <th>Stock Mínimo</th>
+                    <th>Precio Compra</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="insumo : ${insumos}">
+                    <td th:text="${insumo.nombre}">Papas</td>
+                    <td th:text="${insumo.unidadMedida ?: 'kg'}">kg</td>
+                    <td th:class="${insumo.stock < insumo.stockMinimo ? 'stock-bajo' : 'stock-normal'}" 
+                        th:text="${insumo.stock + ' ' + (insumo.unidadMedida ?: '')}">5 kg</td>
+                    <td th:text="${insumo.stockMinimo + ' ' + (insumo.unidadMedida ?: '')}">10 kg</td>
+                    <td th:text="'S/ ' + ${#numbers.formatDecimal(insumo.precioCompra ?: 0, 1, 2)}">S/ 8.50</td>
+                    <td>
+                        <span class="badge-estado" th:classappend="${insumo.estado}" th:text="${insumo.estado}">Activo</span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <a class="btn-secondary" th:href="@{'/inventario/editar/' + ${insumo.idInsumo}}" title="Editar">✏️</a>
+                            <a class="btn-danger" th:href="@{'/inventario/eliminar/' + ${insumo.idInsumo}}" title="Eliminar">🗑️</a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div th:if="${insumos == null or insumos.empty}">
+            <p>No hay insumos registrados.</p>
+        </div>
+    </section>
+</main>
+</body>
+</html>
+

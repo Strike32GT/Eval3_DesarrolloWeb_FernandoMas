@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabor Gourmet | Mesa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link th:href="@{/css/dashboard.css}" rel="stylesheet">
+    <link th:href="@{/css/mesas.css}" rel="stylesheet">
+    <link th:href="@{/css/forms.css}" rel="stylesheet">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">S+</div>
+        <div class="sidebar-title">
+            <span>Sabor Gourmet</span>
+            <span>Panel de gestión</span>
+        </div>
+    </div>
+    <div>
+        <div class="sidebar-user">
+            <div th:text="${#authentication?.name ?: 'admin'}">admin</div>
+            <div th:text="${#authentication?.authorities[0]?.authority ?: 'ADMIN'}">ADMIN</div>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a th:href="@{/}">Panel Principal</a></li>
+            <li><a class="active" th:href="@{/mesas}">Mesas</a></li>
+            <li><a th:href="@{/pedidos}">Pedidos</a></li>
+            <li><a th:href="@{/platos}">Menú</a></li>
+            <li><a th:href="@{/inventario}">Inventario</a></li>
+            <li><a th:href="@{/ventas}">Ventas</a></li>
+        </ul>
+    </div>
+    <footer class="sidebar-footer">
+        <a th:href="@{/logout}">⟵ Cerrar sesión</a>
+    </footer>
+</aside>
+
+<main class="layout">
+    <header class="page-header">
+        <div>
+            <h1 th:text="${mesa.idMesa} != null ? 'Editar Mesa' : 'Nueva Mesa'">Nueva Mesa</h1>
+        </div>
+        <a th:href="@{/mesas}" class="btn-secondary">⟵ Volver</a>
+    </header>
+
+    <section class="card">
+        <form th:action="@{/mesas/guardar}" method="post" th:object="${mesa}" class="form-grid">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <input type="hidden" th:field="*{idMesa}" />
+
+            <div class="form-group">
+                <label for="numero">Número</label>
+                <input id="numero" type="number" min="1" th:field="*{numero}" required />
+            </div>
+
+            <div class="form-group">
+                <label for="capacidad">Capacidad</label>
+                <input id="capacidad" type="number" min="1" th:field="*{capacidad}" required />
+            </div>
+
+            <div class="form-group">
+                <label for="estado">Estado</label>
+                <select id="estado" th:field="*{estado}">
+                    <option value="disponible">disponible</option>
+                    <option value="ocupada">ocupada</option>
+                    <option value="reservada">reservada</option>
+                    <option value="mantenimiento">mantenimiento</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Guardar</button>
+                <a th:href="@{/mesas}" class="btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

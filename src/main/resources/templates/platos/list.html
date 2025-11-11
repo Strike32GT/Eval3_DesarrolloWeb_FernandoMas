@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabor Gourmet | Menú del Restaurante</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link th:href="@{/css/dashboard.css}" rel="stylesheet">
+    <link th:href="@{/css/platos.css}" rel="stylesheet">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">S+</div>
+        <div class="sidebar-title">
+            <span>Sabor Gourmet</span>
+            <span>Panel de gestión</span>
+        </div>
+    </div>
+    <div>
+        <div class="sidebar-user">
+            <div th:text="${#authentication?.name ?: 'admin'}">admin</div>
+            <div th:text="${#authentication?.authorities[0]?.authority ?: 'ADMIN'}">ADMIN</div>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a th:href="@{/}">Panel Principal</a></li>
+            <li><a th:href="@{/mesas}">Mesas</a></li>
+            <li><a th:href="@{/pedidos}">Pedidos</a></li>
+            <li><a class="active" th:href="@{/platos}">Menú</a></li>
+            <li><a th:href="@{/inventario}">Inventario</a></li>
+            <li><a th:href="@{/ventas}">Ventas</a></li>
+        </ul>
+    </div>
+    <footer class="sidebar-footer">
+        <a th:href="@{/logout}">⟵ Cerrar sesión</a>
+    </footer>
+</aside>
+
+<main class="layout">
+    <header class="page-header">
+        <div>
+            <h1>Menú del Restaurante</h1>
+            <p>Catálogo de platos y bebidas</p>
+        </div>
+        <div class="header-actions">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Buscar platos..." />
+            </div>
+            <a th:href="@{/platos/nuevo}" class="btn-primary">+ Nuevo Plato</a>
+        </div>
+    </header>
+
+    <section class="category-summary">
+        <div class="category-card">
+            <div class="category-count entrada" th:text="${entradasCount ?: 0}">4</div>
+            <div class="category-name">Entradas</div>
+        </div>
+        <div class="category-card">
+            <div class="category-count fondo" th:text="${fondosCount ?: 0}">5</div>
+            <div class="category-name">Fondos</div>
+        </div>
+        <div class="category-card">
+            <div class="category-count postre" th:text="${postresCount ?: 0}">3</div>
+            <div class="category-name">Postres</div>
+        </div>
+        <div class="category-card">
+            <div class="category-count bebida" th:text="${bebidasCount ?: 0}">4</div>
+            <div class="category-name">Bebidas</div>
+        </div>
+    </section>
+
+    <div class="category-tabs">
+        <a href="#" class="category-tab active">Todos</a>
+        <a href="#" class="category-tab">Entradas</a>
+        <a href="#" class="category-tab">Fondos</a>
+        <a href="#" class="category-tab">Postres</a>
+        <a href="#" class="category-tab">Bebidas</a>
+    </div>
+
+    <section class="menu-grid" th:if="${platos != null and !platos.empty}">
+        <article class="menu-item-card" th:each="plato : ${platos}">
+            <span class="menu-item-tag" th:classappend="${plato.tipo}" th:text="${plato.tipo}">Entrada</span>
+            <h3 class="menu-item-name" th:text="${plato.nombre}">Ceviche Mixto</h3>
+            <p class="menu-item-description" th:text="${plato.descripcion ?: 'Sin descripción'}">Pescado, calamares y camarones en leche de tigre</p>
+            <div class="menu-item-footer">
+                <span class="menu-item-price" th:text="'S/ ' + ${#numbers.formatDecimal(plato.precio, 1, 2)}">S/ 30.00</span>
+                <div class="menu-item-actions">
+                    <a class="btn-secondary" th:href="@{'/platos/editar/' + ${plato.idPlato}}" title="Editar">✏️</a>
+                    <a class="btn-danger" th:href="@{'/platos/eliminar/' + ${plato.idPlato}}" title="Eliminar">🗑️</a>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <div th:if="${platos == null or platos.empty}" class="card">
+        <p>No hay platos registrados.</p>
+    </div>
+</main>
+</body>
+</html>
+

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabor Gourmet | Ventas y Facturación</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link th:href="@{/css/dashboard.css}" rel="stylesheet">
+    <link th:href="@{/css/ventas.css}" rel="stylesheet">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">S+</div>
+        <div class="sidebar-title">
+            <span>Sabor Gourmet</span>
+            <span>Panel de gestión</span>
+        </div>
+    </div>
+    <div>
+        <div class="sidebar-user">
+            <div th:text="${#authentication?.name ?: 'admin'}">admin</div>
+            <div th:text="${#authentication?.authorities[0]?.authority ?: 'ADMIN'}">ADMIN</div>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a th:href="@{/}">Panel Principal</a></li>
+            <li><a th:href="@{/mesas}">Mesas</a></li>
+            <li><a th:href="@{/pedidos}">Pedidos</a></li>
+            <li><a th:href="@{/platos}">Menú</a></li>
+            <li><a th:href="@{/inventario}">Inventario</a></li>
+            <li><a class="active" th:href="@{/ventas}">Ventas</a></li>
+        </ul>
+    </div>
+    <footer class="sidebar-footer">
+        <a th:href="@{/logout}">⟵ Cerrar sesión</a>
+    </footer>
+</aside>
+
+<main class="layout">
+    <header class="page-header">
+        <div>
+            <h1>Ventas y Facturación</h1>
+            <p>Reportes e historial de ventas</p>
+        </div>
+        <div class="header-controls">
+            <select class="period-select">
+                <option>Hoy</option>
+                <option>Ayer</option>
+                <option>Esta semana</option>
+                <option>Este mes</option>
+            </select>
+            <a href="#" class="btn-export">📄 Exportar</a>
+        </div>
+    </header>
+
+    <section class="sales-summary">
+        <div class="sales-card">
+            <div class="sales-card-header">
+                <div class="sales-icon green">S/</div>
+                <div>
+                    <div class="sales-card-title">Total Ventas</div>
+                    <div class="sales-card-value" th:text="'S/ ' + ${#numbers.formatDecimal(totalVentas ?: 945.00, 1, 2)}">S/ 945.00</div>
+                </div>
+            </div>
+        </div>
+        <div class="sales-card">
+            <div class="sales-card-header">
+                <div class="sales-icon blue">📄</div>
+                <div>
+                    <div class="sales-card-title">N° Facturas</div>
+                    <div class="sales-card-value" th:text="${#lists.size(facturas ?: {})}">8</div>
+                </div>
+            </div>
+        </div>
+        <div class="sales-card">
+            <div class="sales-card-header">
+                <div class="sales-icon purple">📊</div>
+                <div>
+                    <div class="sales-card-title">Ticket Promedio</div>
+                    <div class="sales-card-value" th:text="'S/ ' + ${#numbers.formatDecimal((totalVentas ?: 945.00) / (#lists.size(facturas ?: {}) == 0 ? 1 : #lists.size(facturas ?: {})), 1, 2)}">S/ 118.13</div>
+                </div>
+            </div>
+        </div>
+        <div class="sales-card">
+            <div class="sales-card-header">
+                <div class="sales-icon pink">📅</div>
+                <div>
+                    <div class="sales-card-title">Periodo</div>
+                    <div class="sales-card-value">Hoy</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="payment-methods">
+        <div class="payment-card">
+            <div class="payment-icon cash">S/</div>
+            <div class="payment-info">
+                <div class="payment-amount" th:text="'S/ ' + ${#numbers.formatDecimal(ventasEfectivo ?: 220.00, 1, 2)}">S/ 220.00</div>
+                <div class="payment-transactions">3 transacciones</div>
+            </div>
+        </div>
+        <div class="payment-card">
+            <div class="payment-icon card">💳</div>
+            <div class="payment-info">
+                <div class="payment-amount" th:text="'S/ ' + ${#numbers.formatDecimal(ventasTarjeta ?: 420.00, 1, 2)}">S/ 420.00</div>
+                <div class="payment-transactions">3 transacciones</div>
+            </div>
+        </div>
+        <div class="payment-card">
+            <div class="payment-icon yape">📱</div>
+            <div class="payment-info">
+                <div class="payment-amount" th:text="'S/ ' + ${#numbers.formatDecimal(ventasYape ?: 305.00, 1, 2)}">S/ 305.00</div>
+                <div class="payment-transactions">2 transacciones</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h3>Historial de Facturas</h3>
+        <div class="invoice-list" th:if="${facturas != null and !facturas.empty}">
+            <div class="invoice-item" th:each="factura : ${facturas}">
+                <div class="invoice-icon">S/</div>
+                <div class="invoice-details">
+                    <div class="invoice-number" th:text="'Factura #' + ${#strings.padStart(#strings.toString(factura.idFactura), 4, '0')}">Factura #0001</div>
+                    <div class="invoice-meta">
+                        <span th:text="'Mesa ' + ${factura.pedido?.mesa?.numero ?: 'N/A'}">Mesa 2</span>
+                        <span th:if="${factura.fechaEmision != null}" th:text="${#temporals.format(factura.fechaEmision, 'yyyy-MM-dd HH:mm')}">2024-11-11 12:30</span>
+                    </div>
+                </div>
+                <span class="payment-badge" th:classappend="${factura.metodoPago}" th:text="${factura.metodoPago}">Efectivo</span>
+                <div class="invoice-amount" th:text="'S/ ' + ${#numbers.formatDecimal(factura.total != null ? factura.total : 0, 1, 2)}">S/ 60.00</div>
+                <a href="#" class="btn-detail">Ver Detalle</a>
+            </div>
+        </div>
+        <div th:if="${facturas == null or facturas.empty}">
+            <p>No hay facturas registradas.</p>
+        </div>
+    </section>
+</main>
+</body>
+</html>
+

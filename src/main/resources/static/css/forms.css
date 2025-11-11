@@ -1,0 +1,102 @@
+/* Form styles for create/edit pages: platos, inventario, mesas */
+:root{
+  --fg: #0f172a;
+  --muted: #64748b;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --primary: #10b981;
+  --primary-600:#059669;
+  --danger:#ef4444;
+  --ring:#22d3ee33;
+  --shadow: 0 10px 30px rgba(2,6,23,.08);
+  --radius: 14px;
+}
+
+body{ background: linear-gradient(180deg, #f1f5f9 0%, #eef7f4 100%); }
+
+.page-header h1{
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--fg);
+}
+
+.card{
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin: 12px 0 28px;
+  border: 1px solid #e5e7eb;
+}
+
+.form-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 22px;
+  align-items: start;
+}
+.form-group{ display:flex; flex-direction:column; gap:8px; }
+.form-group.full{ grid-column: 1 / -1; }
+
+label{
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea{
+  width: 100%;
+  background: #f8fafc;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--fg);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+textarea{ resize: vertical; min-height: 92px; }
+
+input:focus, select:focus, textarea:focus{
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 4px var(--ring);
+  background: #fff;
+}
+
+.form-actions{
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.btn-primary, .btn-secondary, .btn-danger{
+  display: inline-flex; align-items:center; justify-content:center;
+  padding: 10px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.btn-primary{ background: linear-gradient(135deg, var(--primary), var(--primary-600)); color:#fff; }
+.btn-primary:hover{ filter: brightness(1.05); }
+.btn-secondary{ background: #e2e8f0; color: #0f172a; }
+.btn-secondary:hover{ background: #cbd5e1; }
+.btn-danger{ background: var(--danger); color:#fff; }
+.btn-danger:hover{ filter: brightness(1.05); }
+
+/* Compact spacing when the sidebar is present */
+.layout{ padding-right: 30px; }
+
+/* Helper for centered confirm pages */
+.layout.centered{ min-height: calc(100vh - 60px); display:grid; place-items:center; }
+.card.confirm{ width: min(560px, 92vw); }

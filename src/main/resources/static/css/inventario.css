@@ -1,0 +1,87 @@
+.inventario-table {
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-soft);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    border-bottom: 2px solid var(--border-soft);
+}
+
+th {
+    text-align: left;
+    padding: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--text-primary);
+}
+
+tbody tr:hover {
+    background: rgba(31, 209, 161, 0.04);
+}
+
+.stock-bajo {
+    color: #ff496c;
+    font-weight: 600;
+}
+
+.stock-normal {
+    color: var(--text-primary);
+}
+
+.badge-estado {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.badge-estado.activo {
+    background: rgba(31, 209, 161, 0.15);
+    color: #109a72;
+}
+
+.badge-estado.inactivo {
+    background: rgba(100, 100, 100, 0.15);
+    color: #555;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border-soft);
+    background: var(--card-bg);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+    background: rgba(31, 209, 161, 0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+

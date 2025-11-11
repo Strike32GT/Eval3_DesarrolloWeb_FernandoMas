@@ -1,0 +1,222 @@
+.status-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.status-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.status-card-info h3 {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.status-card-info .status-number {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.status-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    color: white;
+}
+
+.status-icon.pending { background: #ff9500; }
+.status-icon.preparing { background: #0fa5ff; }
+.status-icon.served { background: #1fd1a1; }
+
+.filter-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.filter-tab {
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-soft);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.filter-tab.active,
+.filter-tab:hover {
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color: white;
+    border-color: transparent;
+}
+
+.orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.order-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.order-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.order-title strong {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+.order-title span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.order-status {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.order-status.pendiente {
+    background: rgba(255, 149, 0, 0.15);
+    color: #cc7700;
+}
+
+.order-status.en-preparacion {
+    background: rgba(15, 165, 255, 0.15);
+    color: #0a7fc4;
+}
+
+.order-status.servido {
+    background: rgba(31, 209, 161, 0.15);
+    color: #109a72;
+}
+
+.order-status.cerrado {
+    background: rgba(100, 100, 100, 0.15);
+    color: #555;
+}
+
+.order-time {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.order-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: rgba(31, 209, 161, 0.04);
+    border-radius: 12px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+.order-item-name {
+    color: var(--text-primary);
+}
+
+.order-item-price {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-soft);
+}
+
+.order-total strong {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+}
+
+.order-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.btn-action {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-green {
+    background: linear-gradient(135deg, var(--accent), #0fa5ff);
+    color: white;
+}
+
+.btn-blue {
+    background: linear-gradient(135deg, #0fa5ff, #6178ff);
+    color: white;
+}
+
+.btn-purple {
+    background: linear-gradient(135deg, #996dff, #6b4aff);
+    color: white;
+}
+
+.btn-white {
+    background: var(--card-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-soft);
+}
+
